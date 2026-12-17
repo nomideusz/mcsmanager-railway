@@ -1,9 +1,9 @@
 # Pinned: a silent upstream rebase would hit every deploy of this template at once.
 # The daemon image (Ubuntu + Node 20 + Java 21) is the base: game servers run in it.
-FROM githubyumao/mcsmanager-daemon:v10.22.2
+FROM githubyumao/mcsmanager-daemon:v10.22.3
 
 # The panel is plain JS (no native modules), so it runs on the daemon's Node.
-COPY --from=githubyumao/mcsmanager-web:v10.22.2 /opt/mcsmanager/web /opt/mcsmanager/web
+COPY --from=githubyumao/mcsmanager-web:v10.22.3 /opt/mcsmanager/web /opt/mcsmanager/web
 # Minecraft 26.x needs Java 25; it also runs 1.21.x. Java 21 stays at /opt/java/openjdk.
 COPY --from=eclipse-temurin:25.0.4.1_1-jre-noble /opt/java/openjdk /opt/java/25
 ENV JAVA_HOME=/opt/java/25 PATH=/opt/java/25/bin:$PATH
